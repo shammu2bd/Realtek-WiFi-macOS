@@ -18,7 +18,7 @@ The RTLAirLink installer pins its native frontend/bridge to macOS kernel 25 (Tah
 
 ## 2. RTL8821CE capability boundary
 
-Realtek describes RTL8821CE as a **1-stream 802.11ac (1x1) WLAN controller with Bluetooth 5.0 on a USB host interface**. It is not an 802.11ax/HE device. The RTL8852BE AirDrop benchmark and its HE-SU/2x2 optimizations therefore cannot be reproduced on RTL8821CE.
+Realtek describes RTL8821CE as a **1-stream 802.11ac (1x1) WLAN controller with Bluetooth 5.0 on a USB host interface** ([Realtek product specification](https://www.realtek.com/Product/Index?cate_id=194&id=587&menu_id=291)). It is not an 802.11ax/HE device. The RTL8852BE AirDrop benchmark and its HE-SU/2x2 optimizations therefore cannot be reproduced on RTL8821CE.
 
 This does not, by itself, prove that basic AWDL is impossible. The decisive question is whether the 8821CE firmware/driver path can reliably receive and transmit AWDL traffic while either remaining on the infrastructure channel or performing bounded single-radio channel visits. RTLAirLink itself documents channel-context limitations for some other Realtek chips; the 8821CE needs its own capability and over-the-air test rather than an assumption based on stream count.
 
@@ -46,7 +46,7 @@ RTL88WiFi 1.0.13 also has 802.11k Neighbor Report and 802.11v BSS Transition Man
 | iPhone Mirroring | Apple-supported Mac/iPhone eligibility, Bluetooth + Wi-Fi/AWDL, RTG scheduling/transport | **A later phase; the RTLAirLink RTG daemon is not a Sequoia drop-in** |
 | 802.11r | FT-PSK/FT-SAE key hierarchy and over-the-air reassociation | **Not in RTL88WiFi 1.0.13; separate project phase** |
 
-Apple's current iPhone Mirroring requirements include macOS Sequoia 15 or later and either Apple silicon or the Apple T2 Security Chip, plus iOS 18+, Bluetooth/Wi-Fi, proximity and the same Apple Account with two-factor authentication. This means the host's exact T2 status should be confirmed by the read-only preflight; the Wi-Fi driver alone cannot bypass Apple's eligibility or account requirements.
+Apple's current [iPhone Mirroring requirements](https://support.apple.com/en-us/120421) include macOS Sequoia 15 or later and either Apple silicon or the Apple T2 Security Chip, plus iOS 18+, Bluetooth/Wi-Fi, proximity and the same Apple Account with two-factor authentication. This means the host's exact T2 status should be confirmed by the read-only preflight; the Wi-Fi driver alone cannot bypass Apple's eligibility or account requirements.
 
 ## 5. Licensing boundary
 
